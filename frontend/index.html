@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Food Recognition AI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"> <span class="brand-mark">FR</span><span>Food Recognition <small>AI CLASSIFIER</small></span></a>
+    <span class="status"><i></i> Multi-model system</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">DSC 311 · FOOD IMAGE CLASSIFICATION</p>
+      <h1>Discover what's<br><span>on your plate.</span></h1>
+      <p class="hero-copy">Choose one of our four fine-tuned deep learning models, upload a food image, or try live camera prediction.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">01 / MODEL SELECTION</p><h2>Choose your model</h2></div><span class="hint">Test accuracy · Developer</span></div>
+      <div id="model-grid" class="model-grid" aria-live="polite">
+        <div class="loading">Loading model information…</div>
+      </div>
+    </section>
+
+    <section class="workspace section">
+      <div class="section-heading"><div><p class="eyebrow">02 / CLASSIFICATION</p><h2>Run a prediction</h2></div><span id="selected-label" class="selected-label">MobileNetV2 selected</span></div>
+      <div class="work-grid">
+        <div class="panel input-panel">
+          <div class="tabs">
+            <button class="tab active" id="upload-tab" type="button">Upload image</button>
+            <button class="tab" id="camera-tab" type="button">Live camera</button>
+          </div>
+          <div id="upload-view" class="input-view">
+            <label class="dropzone" for="image-input">
+              <span class="upload-icon">↑</span>
+              <strong>Choose a food image</strong>
+              <span>JPG, PNG or WEBP · up to 12 MB</span>
+              <span class="browse">Browse files</span>
+            </label>
+            <input id="image-input" type="file" accept="image/*" hidden>
+            <img id="image-preview" class="preview hidden" alt="Selected food preview">
+            <button id="predict-button" class="primary-button" type="button" disabled>Predict food <span>→</span></button>
+          </div>
+          <div id="camera-view" class="input-view hidden">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-actions">
+              <button id="start-camera" class="secondary-button" type="button">Start camera</button>
+              <button id="stop-camera" class="secondary-button" type="button" disabled>Stop</button>
+            </div>
+            <p class="camera-note">Live predictions are sent periodically while the camera is running. Camera access requires HTTPS or localhost.</p>
+          </div>
+        </div>
+
+        <div class="panel result-panel">
+          <p class="eyebrow">PREDICTION RESULT</p>
+          <div id="result-empty" class="result-empty"><span class="result-symbol">✳</span><strong>Your result will appear here</strong><span>Choose a model and upload an image to get started.</span></div>
+          <div id="result-content" class="hidden">
+            <span class="result-kicker">PREDICTED FOOD</span>
+            <h3 id="prediction-name">—</h3>
+            <div class="confidence-row"><span>Confidence</span><strong id="confidence-value">—</strong></div>
+            <div class="progress"><span id="confidence-bar"></span></div>
+            <p class="result-model" id="result-model"></p>
+            <div class="top-three"><strong>Top predictions</strong><div id="top-three-list"></div></div>
+          </div>
+          <p id="message" class="message" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <footer>Food Recognition AI · Four models, one platform</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

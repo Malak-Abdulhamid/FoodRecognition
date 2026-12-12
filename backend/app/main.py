@@ -1,11 +1,11 @@
-"""FastAPI service for image upload and browser webcam food recognition."""
+"""FastAPI API for Food Recognition; frontend can be hosted separately on Vercel."""
 import io
 import logging
 from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
@@ -19,6 +19,16 @@ app = FastAPI(
     title="Food Recognition API",
     description="Food classification with four selectable fine-tuned models.",
     version="1.0.0",
+)
+
+# The frontend is a public static site. No cookies or credentials are used by
+# this API, so wildcard CORS allows a temporary Vercel -> Colab demo URL.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -49,8 +59,7 @@ def _prepare_image(raw: bytes) -> np.ndarray:
         raise HTTPException(status_code=400, detail="Please upload a valid image.") from exc
 
     image = image.resize(IMAGE_SIZE, Image.Resampling.BILINEAR)
-    array = np.asarray(image, dtype=np.float32)
-    return np.expand_dims(array, axis=0)
+    return np.expand_dims(np.asarray(image, dtype=np.float32), axis=0)
 
 
 @app.post("/api/predict")
@@ -60,7 +69,6 @@ async def predict(
 ):
     if model_id not in MODELS:
         raise HTTPException(status_code=400, detail="Unknown model selection.")
-
     if file.content_type and not file.content_type.startswith("image/"):
         raise HTTPException(status_code=415, detail="Only image files are supported.")
 
@@ -109,12 +117,6 @@ async def predict(
             status_code=500,
             detail="Model loading or prediction failed. Check server logs and model compatibility.",
         ) from exc
-
-
-@app.exception_handler(Exception)
-async def unexpected_error_handler(request, exc):
-    logger.exception("Unhandled API error", exc_info=exc)
-    return JSONResponse(status_code=500, content={"detail": "Unexpected server error."})
 
 
 if FRONTEND_DIR.exists():

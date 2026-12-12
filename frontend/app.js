@@ -1,3 +1,6 @@
+const queryParams = new URLSearchParams(window.location.search);
+const API_BASE = (queryParams.get("api") || window.FOOD_API_BASE || "").replace(/\/+$/, "");
+
 const modelGrid = document.getElementById("model-grid");
 const imageInput = document.getElementById("image-input");
 const imagePreview = document.getElementById("image-preview");
@@ -11,7 +14,7 @@ let isPredicting = false;
 
 async function loadModels() {
   try {
-    const response = await fetch("/api/models");
+    const response = await fetch(`${API_BASE}/api/models`);
     if (!response.ok) throw new Error("Could not load model list.");
     const data = await response.json();
     models = data.models;
@@ -19,7 +22,7 @@ async function loadModels() {
     renderModels();
     updateSelectedLabel();
   } catch (error) {
-    modelGrid.innerHTML = '<p class="loading">Could not load models. Please refresh the page.</p>';
+    modelGrid.innerHTML = '<p class="loading">Could not load models. Check that the API is running and the ?api= URL is correct.</p>';
   }
 }
 
@@ -66,7 +69,7 @@ imageInput.addEventListener("change", () => {
 async function sendPrediction(blob, filename = "camera-frame.jpg") {
   const form = new FormData();
   form.append("file", blob, filename);
-  const response = await fetch("/api/predict?model_id=" + encodeURIComponent(selectedModel), {
+  const response = await fetch(`${API_BASE}/api/predict?model_id=${encodeURIComponent(selectedModel)}`, {
     method: "POST",
     body: form
   });

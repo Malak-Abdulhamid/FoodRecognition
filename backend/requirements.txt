@@ -3,5 +3,5 @@ uvicorn[standard]
 python-multipart
 Pillow
 numpy
-tensorflow-cpu==2.16.1
+tensorflow-cpu==2.21.0
 huggingface-hub>=1.16,<2

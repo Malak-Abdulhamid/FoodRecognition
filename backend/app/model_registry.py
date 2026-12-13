@@ -45,6 +45,14 @@ MODELS = {
         "inference_ms": 22.89,
         "filename": "DenseNet121_Food_Recognition_Final.keras",
     },
+    "efficientnetb0": {
+        "name": "EfficientNetB0",
+        "developer": "Mohannad",
+        "accuracy": 94.80,
+        "size_mb": 44.01,
+        "inference_ms": 8.95,
+        "filename": "EfficientNetB0_Food_Recognition_Final.keras",
+    },
 }
 
 DEFAULT_MODEL = "mobilenetv2"

@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Food Recognition API",
-    description="Food classification with four selectable fine-tuned models.",
+    description="Food classification with five selectable fine-tuned models.",
     version="1.0.0",
 )
 

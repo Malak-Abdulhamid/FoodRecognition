@@ -136,7 +136,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<p class="muted">Choose one of four fine-tuned deep learning models, upload a food image, '
+    '<p class="muted">Choose one of five fine-tuned deep learning models, upload a food image, '
     'or try live camera prediction. One model is loaded at a time to reduce memory use.</p>',
     unsafe_allow_html=True,
 )
@@ -150,7 +150,7 @@ if "selected_model" not in st.session_state:
     st.session_state.selected_model = DEFAULT_MODEL
 
 model_keys = list(MODELS.keys())
-columns = st.columns(4, gap="medium")
+columns = st.columns(len(model_keys), gap="medium")
 
 for col, model_key in zip(columns, model_keys):
     info = MODELS[model_key]
@@ -274,5 +274,5 @@ with compare_tab:
 st.markdown("---")
 st.caption(
     "Food Recognition AI · VGG16: Malak · MobileNetV2: Hana · "
-    "ResNet50: Rahma · DenseNet121: Basmala"
+    "ResNet50: Rahma · DenseNet121: Basmala · EfficientNetB0: Mohannad"
 )

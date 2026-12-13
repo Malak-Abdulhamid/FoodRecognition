@@ -8,7 +8,7 @@ For a short university demo without entering a payment card:
 
 - **Vercel Hobby** hosts the static frontend from the `frontend/` folder.
 - **Google Colab** temporarily runs the FastAPI + TensorFlow backend.
-- **Hugging Face Hub** stores the four model weight files.
+- **Hugging Face Hub** stores the five model weight files.
 - The Vercel website calls the temporary HTTPS backend URL supplied as a query parameter.
 
 This is a demo setup, not always-on hosting. Colab sessions can disconnect or expire, and the Cloudflare quick-tunnel URL changes when restarted. Start the Colab notebook before the demo and keep it running.
@@ -20,16 +20,18 @@ This is a demo setup, not always-on hosting. Colab sessions can disconnect or ex
 | VGG16 | Malak | 93.20% | 111.81 MB |
 | MobileNetV2 | Hana | 93.20% | 27.05 MB |
 | ResNet50 | Rahma | 93.40% | 210.84 MB |
-| DenseNet121 | Basmala | 94.60% | 47.93 MB |
+| DenseNet121 | Basmala |
+| EfficientNetB0 | Mohannad | 94.60% | 47.93 MB |
+| EfficientNetB0 | Mohannad | 94.80% | 44.01 MB |
 
 Metrics are from each model's saved `final_results.json`; each model was evaluated on 2,500 test images across the same 10 classes.
 
 ## Features
 
-- Select one of four trained models and see its developer and test accuracy.
+- Select one of five trained models and see its developer and test accuracy.
 - Upload an image and view the predicted class, confidence, and top-three predictions.
 - Use a browser webcam for periodic real-time predictions.
-- Load only the selected model into memory rather than loading all four at startup.
+- Load only the selected model into memory rather than loading all five at startup.
 - Keep model weights outside GitHub; they are downloaded from Hugging Face when first selected.
 
 ## Food classes
@@ -50,6 +52,7 @@ It should contain these files at its root:
 - `MobileNetV2_Food_Recognition_Final.keras`
 - `ResNet50_Food_Recognition_Final.keras`
 - `DenseNet121_Food_Recognition_Final.keras`
+- `EfficientNetB0_Food_Recognition_Final.keras`
 
 Do not commit model weights, the dataset, or the subset to this GitHub repository.
 
@@ -92,7 +95,7 @@ The first prediction for each selected model downloads its weights from Hugging 
 - `GET /api/models` — model metadata, developers, and test accuracy.
 - `POST /api/predict?model_id=mobilenetv2` — multipart image upload using form field `file`.
 
-Supported model IDs: `vgg16`, `mobilenetv2`, `resnet50`, `densenet121`.
+Supported model IDs: `vgg16`, `mobilenetv2`, `resnet50`, `densenet121`, `efficientnetb0`.
 
 ## 5. Quantization
 
